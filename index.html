@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030407" />
+    <meta name="description" content="JRYRENG — Junior Year Engineering. An interactive universe of independently built experiments in mathematics, biology, computation, engineering and art." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>JRYRENG — Junior Year Engineering</title>
+  </head>
+  <body>
+    <button type="button" class="skip-link" data-action="index">Skip to the project index</button>
+    <canvas id="universe" role="img" aria-label="An interactive particle universe. Use the project index for a list of every project."></canvas>
+    <div id="veil" aria-hidden="true"></div>
+
+    <header id="brand">
+      <a href="#/" class="wordmark" aria-label="JRYRENG, return to the origin">
+        <span aria-hidden="true">J</span><span aria-hidden="true">R</span><span aria-hidden="true">Y</span><span aria-hidden="true">R</span><span aria-hidden="true">E</span><span aria-hidden="true">N</span><span aria-hidden="true">G</span>
+      </a>
+      <span class="expanded">Junior Year Engineering</span>
+    </header>
+
+    <nav id="nav" aria-label="Universe controls">
+      <button type="button" data-action="index" aria-haspopup="dialog">Index</button>
+      <button type="button" data-action="about">About / Contact</button>
+      <button type="button" data-action="reset" data-galaxy-only>Reset view</button>
+      <button type="button" data-action="origin" data-galaxy-only>Origin</button>
+      <label class="quality"><span class="sr-only">Rendering quality</span>
+        <select id="quality" aria-label="Rendering quality">
+          <option value="auto">Auto</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option>
+        </select>
+      </label>
+      <button type="button" data-action="help" aria-haspopup="dialog" aria-label="Controls help">?</button>
+    </nav>
+
+    <button type="button" id="origin-btn" aria-label="Interact with the origin: expand it into the project galaxy"></button>
+    <p id="hint" aria-live="polite"></p>
+    <button type="button" id="skip">Skip</button>
+
+    <div id="tags" aria-hidden="true"></div>
+    <div id="label" aria-hidden="true"></div>
+
+    <aside id="panel" role="dialog" aria-labelledby="panel-title" hidden>
+      <div class="corners" aria-hidden="true"></div>
+      <p class="panel-meta"><span id="panel-category"></span><span id="panel-coords" aria-hidden="true"></span></p>
+      <h2 id="panel-title"></h2>
+      <p class="status"><span class="dot" aria-hidden="true"></span><span id="panel-status"></span></p>
+      <p id="panel-summary" class="summary"></p>
+      <p id="panel-description"></p>
+      <ul id="panel-tags" class="tags" aria-label="Tags"></ul>
+      <div class="actions">
+        <a id="panel-launch" class="btn primary">Launch</a>
+        <a id="panel-source" class="btn">Source</a>
+        <button type="button" class="btn" data-action="galaxy">Back to galaxy</button>
+      </div>
+    </aside>
+
+    <section id="index" role="dialog" aria-labelledby="index-title" hidden>
+      <h2 id="index-title">Index</h2>
+      <ol id="index-list"></ol>
+      <button type="button" class="btn" data-action="close-index">Close</button>
+    </section>
+
+    <section id="help" role="dialog" aria-labelledby="help-title" hidden>
+      <h2 id="help-title">Controls</h2>
+      <dl>
+        <dt>Move</dt><dd>disturb the particles</dd>
+        <dt>Drag</dt><dd>orbit the galaxy</dd>
+        <dt>Scroll / pinch</dt><dd>zoom</dd>
+        <dt>Select a symbol</dt><dd>investigate a project</dd>
+        <dt>Black hole</dt><dd>about and contact</dd>
+        <dt>Esc</dt><dd>step back</dd>
+      </dl>
+      <button type="button" class="btn" data-action="close-help">Close</button>
+    </section>
+
+    <main id="about" hidden tabindex="-1">
+      <div class="about-inner">
+        <button type="button" class="btn back" data-action="galaxy">← Back to the galaxy</button>
+        <h1 class="about-mark">JRYRENG</h1>
+        <p class="about-expanded">Junior Year Engineering</p>
+        <p class="lede">An independent space for building, experimenting, and exploring the intersection of engineering, science, mathematics, computation, and art.</p>
+        <p>JRYRENG is a growing collection of ideas turned into interactive experiences.</p>
+        <p>Some projects are practical. Some are experimental. Some exist simply to answer an interesting question.</p>
+
+        <h2 id="contact-title">Contact</h2>
+        <p class="muted">Official contact email: <a id="contact-email"></a></p>
+        <form id="contact" novalidate aria-labelledby="contact-title">
+          <div class="field"><label for="c-name">Name <span class="opt">optional</span></label><input id="c-name" name="name" autocomplete="name" maxlength="120" /></div>
+          <div class="field"><label for="c-email">Email <span class="req">required</span></label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="c-email-err" /><p class="err" id="c-email-err"></p></div>
+          <div class="field"><label for="c-subject">Subject <span class="opt">optional</span></label><input id="c-subject" name="subject" maxlength="160" /></div>
+          <div class="field"><label for="c-message">Message <span class="req">required</span></label><textarea id="c-message" name="message" rows="6" required maxlength="5000" aria-describedby="c-message-err"></textarea><p class="err" id="c-message-err"></p></div>
+          <div class="hp" aria-hidden="true"><label for="c-website">Leave this empty</label><input id="c-website" name="website" tabindex="-1" autocomplete="off" /></div>
+          <button type="submit" class="btn primary" id="c-send">Send</button>
+          <p id="c-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <h2>Elsewhere</h2>
+        <ul id="socials" class="socials"></ul>
+      </div>
+    </main>
+
+    <div id="fallback" hidden>
+      <p>This universe needs WebGL 2, which isn't available in this browser. Every project is still listed in the <button type="button" class="linklike" data-action="index">index</button>, and <a href="#/about">about and contact</a> work as normal.</p>
+    </div>
+    <noscript><p class="noscript">JRYRENG is an interactive WebGL experience and needs JavaScript. Contact: cookingimcooking@gmail.com</p></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

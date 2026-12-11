@@ -1,0 +1,4 @@
+node_modules
+dist
+.env
+docs/screenshots/*.tmp.png

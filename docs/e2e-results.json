@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-11T07:11:20.247Z",
+  "renderer": "headless Chromium + SwiftShader (software GL)",
+  "perf": {
+    "low": {
+      "particles": 2500,
+      "msPerFrame": 16.6
+    },
+    "medium": {
+      "particles": 6084,
+      "msPerFrame": 16.6
+    },
+    "high": {
+      "particles": 12100,
+      "msPerFrame": 16.6
+    }
+  },
+  "results": [
+    {
+      "name": "origin: loads in origin phase",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "origin: alive without interaction (frames differ)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "origin: 3D particle sphere rendered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "origin: mouse force field active while the pointer moves",
+      "ok": true,
+      "detail": "uMouseOn=0.75"
+    },
+    {
+      "name": "origin: hovering the focal point gathers the sphere",
+      "ok": true,
+      "detail": "uContract=0.34"
+    },
+    {
+      "name": "expansion: click starts the transition",
+      "ok": true,
+      "detail": "expanding"
+    },
+    {
+      "name": "expansion: same particles morph continuously (0 < uMix < 1 mid-way)",
+      "ok": true,
+      "detail": "uMix=0.22"
+    },
+    {
+      "name": "expansion: arrives at the galaxy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "galaxy: keeps moving without input",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "project ford-math: selectable, panel opens, marked unfinished",
+      "ok": true,
+      "detail": "Ford Math · In development · not yet launchable"
+    },
+    {
+      "name": "project triviature: selectable, panel opens, marked unfinished",
+      "ok": true,
+      "detail": "Triviature · In development · not yet launchable"
+    },
+    {
+      "name": "project slime: selectable, panel opens, marked unfinished",
+      "ok": true,
+      "detail": "This Slime Has No Brain · In development · not yet launchable"
+    },
+    {
+      "name": "Escape returns to the galaxy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "camera: drag rotates the view",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "camera: zoom is limited (max 34)",
+      "ok": true,
+      "detail": "dist 15.5 -> 34.0"
+    },
+    {
+      "name": "camera: reset returns to the default view",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "black hole: hover shows About / Contact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "black hole: opens the about page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "browser back returns to the galaxy",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "browser forward re-opens about",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "contact: empty submit shows accessible errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "contact: mailto fallback opens, never claims delivery",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "socials: unconfigured accounts are disabled, none invented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "replay: Origin collapses the galaxy back into the sphere",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "direct URL to a project",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "direct URL to about",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: the focal point is reachable with Tab",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion: expansion is shortened",
+      "ok": true,
+      "detail": "730 ms"
+    },
+    {
+      "name": "keyboard: index -> project works",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "expansion can be skipped",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "quality levels rebuild the particle system",
+      "ok": true,
+      "detail": "{\"low\":{\"particles\":2500,\"msPerFrame\":16.6},\"medium\":{\"particles\":6084,\"msPerFrame\":16.6},\"high\":{\"particles\":12100,\"msPerFrame\":16.6}}"
+    },
+    {
+      "name": "mobile: tap the origin to expand",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: project sheet via index",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no WebGL: fallback message, index and panels still work",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no significant console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
